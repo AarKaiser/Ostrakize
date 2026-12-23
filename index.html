@@ -1,6 +1,8 @@
 <!doctype html>
 <html lang="en">
 <head>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-w2QA8ffOczu8OqZaDrw48dauFO57JvqWJB+sZbEyUAo='; style-src 'sha256-v1wBy8MrHlfyHCMXCb5KsNkFJwoLj9BSDnHBT+mt058='; form-action 'none'; base-uri 'none'">
+<meta name="referrer" content="no-referrer">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Ostrakize. Coming soon.">
@@ -8,17 +10,75 @@
 <title>Ostrakize | Coming soon</title>
 <style>
 :root{color-scheme:dark;background:#131218;color:#f9f7ff;font-family:system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}*{box-sizing:border-box}body{margin:0;min-height:100vh;min-height:100svh;display:grid;place-items:center;padding:24px;background:radial-gradient(ellipse at 50% 47%,#26203b 0,#17151f 43%,#131218 76%)}main{width:min(100%,800px);border:1px solid #494158;border-radius:32px;background:#17151fee;text-align:center;padding:clamp(3.6rem,10vw,7rem) clamp(1rem,5vw,4rem);box-shadow:0 24px 100px #08060f80}svg{display:block;margin:0 auto 1.6rem;width:77px;height:77px}h1{font-size:clamp(2.7rem,9.8vw,6rem);font-weight:760;letter-spacing:-.074em;margin:0;line-height:1.02;padding-right:.055em}p{color:#d8cce9;margin:1.55rem 0 0;font-size:1rem;letter-spacing:.12em;text-transform:uppercase;font-weight:650}p::before{display:inline-block;content:'';vertical-align:.11em;margin-right:.65rem;width:7px;height:7px;border-radius:50%;background:#c2a3fb;box-shadow:0 0 14px #a772f2}
+
+body{padding:16px 24px 24px;grid-template-rows:auto 1fr;row-gap:12px}.preview-top{width:min(100%,800px);display:flex;align-items:center;justify-content:space-between;gap:.5rem;min-height:44px}.preview-tag{font-size:.72rem;letter-spacing:.065em;text-transform:uppercase;font-weight:670;color:#d8cce9}.open-login{min-height:44px;padding:0 .72rem;border-radius:10px;background:transparent;color:#e5d7f3;border:1px solid #5d4f70;font-weight:650;font-size:.87rem;cursor:pointer;white-space:nowrap}.open-login:hover{background:#242034}.open-login:focus-visible,.alpha-dialog button:focus-visible,.waitlist input:focus-visible{outline:2px solid #cfa5f7;outline-offset:2px}
+main.mock{padding:clamp(2.15rem,7vw,4.15rem) clamp(.9rem,4.5vw,3.4rem)}
+.mock .art{display:block;margin:0 auto 1.1rem;height:auto;object-fit:contain;border-radius:20px;max-width:100%}
+.mock-a h1{font-size:clamp(2.65rem,11.1vw,5.1rem)}
+.mock-a .art{width:clamp(125px,39vw,186px);border-radius:50%;mask-image:radial-gradient(closest-side,#000 89%,#0000 100%)}
+.mock-b{background:#1d1524ee}
+.mock-b .art{width:min(100%,310px);mask-image:radial-gradient(ellipse,#000 63%,#0000 100%);margin-bottom:0}
+.mock-c{background:#1e1625ee}
+.mock-c .art{width:min(100%,625px);border-radius:14px;border:1px solid #51425f;margin-bottom:1.5rem}
+.waitlist{margin:1.3rem auto 0;width:min(100%,380px);border-top:1px solid #5d4f70;padding-top:1.05rem;text-align:left}.waitlist h2{margin:0 0 .75rem;font-size:1.23rem;letter-spacing:-.02em}.waitlist label{display:block;color:#e4d7ef;font-size:.85rem;margin-bottom:.34rem}.waitlist input{display:block;width:100%;min-height:44px;border-radius:11px;border:1px solid #766187;background:#21192c;color:#f9f7ff;padding:0 11px;font:inherit}.waitlist input::placeholder{color:#c1aecf}.waitlist button{display:block;width:100%;margin-top:.6rem;min-height:44px;border:0;border-radius:11px;background:#4b3a61;color:#ead9fb;font-weight:680;font-size:.94rem}.waitlist small{display:block;margin-top:.55rem;color:#d8cce9;font-size:.76rem;line-height:1.42}.mock .alpha{font-size:.84rem;margin-top:.7rem}.mock-b .art{width:min(100%,258px)}
+main.mock{padding-block:clamp(1.75rem,5vw,3.1rem)}.mock .art{margin-bottom:.7rem}.mock-b .art{width:min(100%,240px);margin-bottom:0}.mock-c .art{margin-bottom:1rem}.waitlist{margin-top:1rem}.waitlist button{background:#dcc6fc;color:#241833;font-weight:760}.mock .value{font-size:1rem;line-height:1.5;letter-spacing:normal;text-transform:none;font-weight:480;margin:.58rem auto 0;max-width:24rem}.mock .value::before{display:none}
+.alpha-dialog{border:1px solid #766187;border-radius:22px;background:#22192d;color:#f9f7ff;padding:0;width:min(calc(100% - 28px),370px);max-height:calc(100% - 24px);box-shadow:0 15px 70px #08060f}.alpha-dialog::backdrop{background:#100a1bd9}.login-panel{padding:1.15rem;text-align:left}.dialog-top{display:flex;justify-content:space-between;align-items:center;gap:.4rem;color:#dfc8f5;font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;font-weight:770}.close-login{width:44px;height:44px;display:grid;place-items:center;padding:0;background:transparent;color:#fff;border:0;border-radius:9px;cursor:pointer;isolation:isolate}.close-login::before{content:"";position:absolute;inset:7px;border:1px solid #675278;border-radius:7px;background:#352641;z-index:-1}.close-login:hover::before{background:#493458}.close-login svg{display:block;width:12px;height:12px;margin:0;pointer-events:none}.login-panel h2{font-size:1.27rem;margin:.3rem 0 .9rem}.login-panel label{display:block;margin:.5rem 0 .27rem;font-size:.82rem;color:#e4d7ef}.login-panel input{display:block;width:100%;min-height:44px;padding:0 9px;border-radius:9px;border:1px solid #766187;background:#21192c;font:inherit;color:#f9f7ff}.login-panel input::placeholder{color:#c1aecf}.mock-submit{width:100%;min-height:44px;background:#4b3a61;color:#ead9fb;border:0;border-radius:9px;margin-top:.7rem;font-weight:680}.login-panel small{display:block;font-size:.74rem;margin-top:.52rem;color:#d8cce9}.back-to-waitlist{display:inline-flex;align-items:center;min-height:44px;background:transparent;color:#e5d0ff;border:0;padding:0;font:inherit;font-size:.78rem;text-decoration:underline;cursor:pointer}
+/* One visible axis for the mark, brand, status, headline and actions. */
+body{min-height:100dvh;row-gap:8px;padding:16px 24px 24px;background:radial-gradient(ellipse at 50% 40%,#241d34 0,#17151e 45%,#131218 75%)}
+.preview-top{width:min(100%,960px);border-bottom:1px solid #453c50;padding-bottom:8px;min-height:52px}.preview-tag{color:#e3d3ed}
+main.mock{width:min(100%,560px);justify-self:center;align-self:start;margin:clamp(24px,5.3vh,48px) auto 0;padding:0 0 20px;border:0;border-radius:0;background:none;box-shadow:none}
+.mock .art{margin:0 auto 12px}.mock-a .art{width:clamp(72px,20vw,104px);height:auto;mask-image:none}.mock-b .art{width:min(100%,208px);margin-bottom:0}.mock-c .art{width:min(100%,480px);margin-bottom:20px}
+.mock-a h1{padding:0;font-size:clamp(2.7rem,12.3vw,4.5rem);letter-spacing:-.065em;font-weight:760}.mock .alpha{margin:14px auto 0;font-size:.77rem;line-height:1.4}.mock .value{margin:10px auto 0;max-width:100%;font-size:clamp(1rem,2.7vw,1.14rem);font-weight:480;text-wrap:balance}
+.waitlist{width:min(100%,392px);margin:26px auto 0;padding-top:22px;border-color:#62556d}.waitlist h2{text-align:center;font-size:1.4rem;font-weight:720;margin:0 0 16px}.waitlist label{font-weight:550}.waitlist input,.waitlist button{min-height:48px}.waitlist button{font-weight:760;margin-top:8px}.waitlist small{text-align:center;margin-top:10px}.alpha-dialog{box-sizing:border-box}.back-to-waitlist{margin-top:8px}
+@media(min-width:700px){body{padding:20px 32px 30px}.waitlist{margin-top:30px}.mock .value{font-size:1.13rem}}
+.dialog-top{position:relative;display:flex;justify-content:center;min-height:44px;padding-inline:48px}.close-login{position:absolute;inset-inline-end:0;inset-block-start:0}.login-panel h2{text-align:center;text-wrap:balance;margin:.28rem auto .86rem}.forgot-password{display:flex;min-height:44px;width:max-content;max-width:100%;align-items:center;margin:0 auto;color:#e5d0ff;font-size:.8rem;line-height:1.2}.forgot-password:focus-visible{outline:2px solid #cfa5f7;outline-offset:2px;border-radius:4px}.login-footer{padding-top:.5rem;border-top:1px solid #62556d;text-align:center}.login-footer small{text-align:center;margin:.25rem auto 0}.login-footer .back-to-waitlist{justify-content:center;margin:0 auto;text-align:center}
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;clip-path:inset(50%);overflow:hidden;white-space:nowrap;border:0}
+@media(max-width:370px){body{padding-inline:16px}.mock-a h1{font-size:2.45rem}}
+
+
+.alpha-dialog p.member-not-yet{text-align:center;font-size:.92rem;line-height:1.35;letter-spacing:0;text-transform:none;font-weight:550;margin:14px 0 10px}.alpha-dialog p.member-not-yet::before{display:none}.mock-submit:not(:disabled){cursor:pointer}.mock-submit:focus-visible,.open-login:focus-visible,.close-login:focus-visible,.forgot-password:focus-visible,.back-to-waitlist:focus-visible{outline:2px solid #dbb9fd;outline-offset:3px}.mock .art{display:block;margin-inline:auto}.waitlist input:disabled{opacity:1}.waitlist button:disabled{opacity:1}.alpha-dialog button,.alpha-dialog input{font-family:inherit}
+body{grid-template-rows:auto 1fr auto}.site-legal{width:min(100%,960px);color:#c6b7d3;text-align:center;font-size:.78rem;line-height:1.5;letter-spacing:.005em;padding:14px 8px 0;overflow-wrap:anywhere}.legal-divider{margin-inline:.45rem}
 </style>
 </head>
 <body>
-<main>
-<svg viewBox="0 0 80 80" aria-hidden="true" focusable="false">
+<header class="preview-top"><span class="preview-tag">Ostrakize</span><button class="open-login" type="button" hidden aria-haspopup="dialog" aria-controls="alpha-dialog">Log in</button></header>
+<main class="mock mock-a">
+<svg class="art current-mark" viewBox="0 0 80 80" aria-hidden="true" focusable="false">
  <rect x="2" y="2" width="76" height="76" rx="24" fill="#29203c" stroke="#695288" stroke-width="2"/>
  <path d="M55 26c-10 1-14 4-19 11l-9 12 9 4 9-9c6 0 12-2 15-6l-11 1c6-4 10-8 12-13l-10 4z" fill="#cfb4ff"/>
  <path d="m31 45-9 12h17" stroke="#cfb4ff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>
 <h1>Ostrakize</h1>
-<p>Coming soon</p>
+<p class="alpha">Currently in Alpha</p>
+
+<section class="waitlist" aria-labelledby="beta-title">
+<h2 id="beta-title" tabindex="-1">Beta Waitlist</h2>
+<small id="preview-note">Coming soon.</small>
+</section>
+<dialog class="alpha-dialog" id="alpha-dialog" aria-labelledby="alpha-title">
+  <div class="login-panel">
+    <div class="dialog-top"><span>Invite-Only Alpha</span><button type="button" class="close-login" aria-label="Close Log in"><svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><path d="M2.5 2.5l7 7m0-7-7 7" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></button></div>
+    <h2 id="alpha-title" tabindex="-1">Welcome to Ostrakize</h2>
+    <p class="member-not-yet">Alpha access is by invitation.</p>
+    <a class="forgot-password" id="alpha-support">Forgot your password?</a>
+    <div class="login-footer">
+      
+      <button type="button" class="back-to-waitlist">No invite? Return to the waitlist</button>
+    </div>
+  </div>
+</dialog>
+<script>
+const dialog=document.getElementById('alpha-dialog');
+document.getElementById('alpha-support').href='mailto:'+['support','ostrakize.com'].join(String.fromCharCode(64));
+const toggle=document.querySelector('.open-login');
+toggle.hidden=false; toggle.addEventListener('click',()=>{dialog.showModal();document.getElementById('alpha-title').focus();});
+dialog.querySelector('.close-login').addEventListener('click',()=>dialog.close());
+dialog.querySelector('.back-to-waitlist').addEventListener('click',()=>{
+ dialog.close();
+ document.getElementById('beta-title').focus();
+});
+</script>
 </main>
+<footer class="site-legal" aria-label="Legal notices"><span>Ostrakize™</span><span class="legal-divider" aria-hidden="true">·</span><span>© 2026</span></footer>
 </body>
 </html>
